@@ -2,7 +2,7 @@
 
 Simulador e construtor de cidades 3D rodando diretamente no navegador em **WebGL2 puro** (sem engines pesadas externas), com geração procedural de estradas, intersecções adaptativas, tráfego instanciado, expansão de terreno `3×3`, editor modular de edifícios e modo dirigir.
 
-> **Demo jogável:** após publicar no GitHub Pages, substitua este link pela URL `https://<seu-usuario>.github.io/<seu-repo>/`.
+> **Demo jogável:** https://devstudioroblox2021-eng.github.io/vila-planner/.
 
 <p align="center">
   <img src="docs/screenshots/player_car_front34.png" width="48%" alt="Modo dirigir - frente 3/4" />
