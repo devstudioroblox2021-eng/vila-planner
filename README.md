@@ -67,4 +67,4 @@ Pull requests e issues são muito bem-vindos! Veja [CONTRIBUTING.md](CONTRIBUTIN
 
 ## Licença
 
-Distribuído sob a licença [MIT](LICENSE).
+Distribuído sob a licença [GNU AGPLv3](LICENSE). Qualquer versão modificada distribuída ou disponibilizada pela rede/web também deve manter seu código-fonte aberto sob a mesma licença.

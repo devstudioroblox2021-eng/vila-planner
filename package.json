@@ -2,7 +2,7 @@
   "name": "vila-planner",
   "version": "0.1.0",
   "description": "Simulador de construção de cidades e estradas 3D em WebGL2 puro com tráfego instanciado, expansão de terreno 3x3, editor modular de edifícios e modo dirigir.",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "scripts": {
     "build": "python3 build.py",
     "check": "node --check src/app.js"
