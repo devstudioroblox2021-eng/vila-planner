@@ -22142,12 +22142,12 @@ Error generating stack: ` +
         core = [],
         white = [1, 1, 1],
         tileW = ne * 2,
-        sampleY = (wx, wz) => -0.15 + this.sampleOffset(wx, wz) + 0.08,
+        sampleY = (wx, wz) => -0.15 + this.sampleOffset(wx, wz) + 0.14,
         pushEdge = (arr, x0, z0, x1, z1, halfW) => {
           let len = Math.hypot(x1 - x0, z1 - z0) || 1,
             nx = (-(z1 - z0) / len) * halfW,
             nz = ((x1 - x0) / len) * halfW,
-            segs = Math.max(1, Math.round(len / 4));
+            segs = Math.max(1, Math.round(len / ue));
           for (let i = 0; i < segs; i++) {
             let t0 = i / segs,
               t1 = (i + 1) / segs,
@@ -22155,15 +22155,23 @@ Error generating stack: ` +
               az = z0 + (z1 - z0) * t0,
               bx = x0 + (x1 - x0) * t1,
               bz = z0 + (z1 - z0) * t1,
-              ya = sampleY(ax, az),
-              yb = sampleY(bx, bz);
+              alx = ax - nx, alz = az - nz,
+              arx = ax + nx, arz = az + nz,
+              blx = bx - nx, blz = bz - nz,
+              brx = bx + nx, brz = bz + nz,
+              yac = sampleY(ax, az),
+              ybc = sampleY(bx, bz),
+              yal = Math.max(sampleY(alx, alz), yac),
+              yar = Math.max(sampleY(arx, arz), yac),
+              ybl = Math.max(sampleY(blx, blz), ybc),
+              ybr = Math.max(sampleY(brx, brz), ybc);
             arr.push(
-              ax - nx, ya, az - nz, ...white,
-              bx - nx, yb, bz - nz, ...white,
-              bx + nx, yb, bz + nz, ...white,
-              ax - nx, ya, az - nz, ...white,
-              bx + nx, yb, bz + nz, ...white,
-              ax + nx, ya, az + nz, ...white,
+              alx, yal, alz, ...white,
+              blx, ybl, blz, ...white,
+              brx, ybr, brz, ...white,
+              alx, yal, alz, ...white,
+              brx, ybr, brz, ...white,
+              arx, yar, arz, ...white,
             );
           }
         },
